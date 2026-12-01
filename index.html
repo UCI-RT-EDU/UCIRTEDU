@@ -445,6 +445,16 @@
   }
 
   /* ---------- PRINT ---------- */
+  /* No hospital selected yet: hide site-specific content and show a prompt */
+  .site-prompt{display:none; margin:0 0 22px; padding:14px 18px; border:2px dashed var(--line); border-radius:6px; font-size:18px; font-weight:600;}
+  body.no-site .site-prompt{display:block;}
+  body.no-site .section[data-cat="checklist"] > .block,
+  body.no-site .section[data-cat="staffing"] > .block,
+  body.no-site .section[data-cat="reports"] > .block,
+  body.no-site .section[data-cat="goals"] > .block,
+  body.no-site .section[data-cat="equipment"] > .block,
+  body.no-site .section[data-cat="contacts"] > .block{display:none !important;}
+
   @media print{
     body{background:#fff;}
     .sidebar{display:none;}
@@ -515,6 +525,7 @@
     <div class="site-picker">
       <label for="siteSelect">Site</label>
       <select id="siteSelect" onchange="switchSite(this.value)">
+        <option value="" selected disabled hidden>Select your hospital here</option>
         <option value="orange">Orange</option>
         <option value="irvine">Irvine</option>
         <option value="fountainValley">Fountain Valley</option>
@@ -947,8 +958,9 @@
       weeklyFormId: "dGqfIFMJpE2HKkcxkbtXXQ6RwpTTIaRFs2aOxB3lD6xUN0FWRzI3SE1XUzlDMkJSSUJPTDc2TENXRi4u",
       checklistFormId: "dGqfIFMJpE2HKkcxkbtXXThRB3TdHo5EsRrxhnSJueRUQzhJMlE1OTNJWkpRTk1TVUFaNlFDRDM0VSQlQCN0PWcu",
       reportsHtml: `
-        <p><a href="https://healthuci-my.sharepoint.com/:x:/r/personal/irvind_hs_uci_edu/Documents/FY%2027%20Recaptured%20Charges.xlsx?d=w342c20de9caf45b992afd5a0d858533c&csf=1&web=1&e=YLkGaP" target="_blank" rel="noopener" style="color:var(--reports); font-weight:800; font-size:20px; text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:4px;">FY 27 Recaptured Charges →</a></p>
-        <p><a href="https://healthuci-my.sharepoint.com/:x:/r/personal/christa3_hs_uci_edu/Documents/Send%20Home%20Early.xlsx?d=w52a64dda26de47838b86256c0ced5613&csf=1&web=1&e=ka1FbG" target="_blank" rel="noopener" style="color:var(--reports); font-weight:800; font-size:20px; text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:4px;">Send home early report →</a></p>
+        <p><a href="https://healthuci-my.sharepoint.com/:x:/r/personal/vidalj4_hs_uci_edu/Documents/FY%2027%20RT%20Recaptured%20Charges.xlsx?d=wc97b31f7659c47c0992c73b01bc4e936&csf=1&web=1&e=9PACAv" target="_blank" rel="noopener" style="color:var(--reports); font-weight:800; font-size:20px; text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:4px;">FY 27 Recaptured Charges →</a></p>
+        <p><a href="https://healthuci-my.sharepoint.com/:x:/r/personal/vidalj4_hs_uci_edu/Documents/Send%20Home%20Early%20-%20Dashboard.xlsx?d=we7d4ec0039b14eeead5a3897fd22933a&csf=1&web=1&e=2gKvNY" target="_blank" rel="noopener" style="color:var(--reports); font-weight:800; font-size:20px; text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:4px;">Send home early Report/Dashboard →</a></p>
+        <p><a href="https://healthuci-my.sharepoint.com/:x:/r/personal/vidalj4_hs_uci_edu/Documents/Bronchodilator%20Protocol%20Tracker.xlsx?d=w80f952edc02442bd9f945e298ea25331&csf=1&web=1&e=kpmE5s" target="_blank" rel="noopener" style="color:var(--reports); font-weight:800; font-size:20px; text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:4px;">Bronchodilator Protocol Tracker/Dashboard →</a></p>
       `,
       departmentGoalsText: `
         <ol style="margin:0; padding-left:24px; line-height:1.7;">
@@ -1317,7 +1329,7 @@
     const linkList = [];
     if(SITES[key].workflowSheetUrl) linkList.push(`<a href="${SITES[key].workflowSheetUrl}" target="_blank" rel="noopener" style="${linkStyle}">System Workload →</a>`);
     if(SITES[key].workloadUrl) linkList.push(`<a href="${SITES[key].workloadUrl}" target="_blank" rel="noopener" style="${linkStyle}">System Workload →</a>`);
-    linkList.push(`<a href="${SHARED_DASHBOARD_URL}" target="_blank" rel="noopener" style="${linkStyle}">System Dashboard →</a>`);
+    // System Dashboard link removed for now (SHARED_DASHBOARD_URL kept above in case it is re-added)
     document.getElementById('workflowSheetLink').innerHTML = linkList.join('<br><br>');
 
     const imgWrap = document.getElementById('shiftGridImageWrap');
@@ -1409,7 +1421,10 @@
   }
 
   function switchSite(key){
+    if(!SITES[key]) return;
     document.getElementById('siteSelect').value = key;
+    document.body.classList.remove('no-site');
+    try { localStorage.setItem('rtGuideSite', key); } catch(e) {}
     renderStaffing(key);
     renderContacts(key);
     renderEquipment(key);
@@ -1465,7 +1480,30 @@
       || '<p class="note">[No department goals added yet for this site.]</p>';
   }
 
-  switchSite('orange');
+  function noSiteSelected(){
+    document.getElementById('siteSelect').value = '';
+    document.body.classList.add('no-site');
+    document.getElementById('homeSiteName').textContent = 'Select a hospital';
+    document.getElementById('revFacility').textContent = '[select a hospital]';
+  }
+
+  // Add a "select your hospital" prompt to each site-specific section
+  ['checklist','staffing','reports','goals','equipment','contacts'].forEach(function(cat){
+    const sec = document.getElementById(cat);
+    if(!sec) return;
+    const h2 = sec.querySelector('h2');
+    const note = document.createElement('div');
+    note.className = 'site-prompt';
+    note.textContent = 'Select your UCI hospital from the Site dropdown to see this information.';
+    if(h2 && h2.parentNode === sec) { h2.insertAdjacentElement('afterend', note); } else { sec.insertBefore(note, sec.firstChild); }
+  });
+
+  // Start on the last hospital this person chose, or ask them to pick one
+  (function(){
+    let saved = null;
+    try { saved = localStorage.getItem('rtGuideSite'); } catch(e) {}
+    if(saved && SITES[saved]) { switchSite(saved); } else { noSiteSelected(); }
+  })();
 </script>
 
 </body>
