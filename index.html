@@ -545,7 +545,7 @@
         <span class="swatch"></span> Daily Staffing
       </div>
       <div class="tab" data-cat="reports" onclick="showSection('reports', this)">
-        <span class="swatch"></span> Reports
+        <span class="swatch"></span> Reports &amp; Forms
       </div>
       <div class="tab" data-cat="goals" onclick="showSection('goals', this)">
         <span class="swatch"></span> Department Goals
@@ -692,11 +692,17 @@
 
     <!-- ============ REPORTS ============ -->
     <section class="section" data-cat="reports" id="reports">
-      <span class="cat-eyebrow">02 — Reports</span>
-      <h2>Reports</h2>
+      <span class="cat-eyebrow">02 — Reports &amp; Forms</span>
+      <h2>Reports &amp; Forms</h2>
 
       <div class="block">
+        <h3>Reports</h3>
         <div id="reportsContent"><p class="note">[No reports added yet for this site.]</p></div>
+      </div>
+
+      <div class="block">
+        <h3>Forms</h3>
+        <div id="formsContent"><p class="note">[No forms added yet for this site.]</p></div>
       </div>
     </section>
 
@@ -957,6 +963,13 @@
       monthlyFormId: "dGqfIFMJpE2HKkcxkbtXXQ6RwpTTIaRFs2aOxB3lD6xUQjdDQlJZSFFMSkhKQVpKWlBQV1NWQjc2OC4u",
       weeklyFormId: "dGqfIFMJpE2HKkcxkbtXXQ6RwpTTIaRFs2aOxB3lD6xUN0FWRzI3SE1XUzlDMkJSSUJPTDc2TENXRi4u",
       checklistFormId: "dGqfIFMJpE2HKkcxkbtXXThRB3TdHo5EsRrxhnSJueRUQzhJMlE1OTNJWkpRTk1TVUFaNlFDRDM0VSQlQCN0PWcu",
+      formsHtml: `
+        <p><a href="https://healthuci.sharepoint.com/:b:/r/sites/GRP-GRP-UCIHealthLead/Shared%20Documents/General/Lead%20forms/Orange/Main%20OR%20Bag%20label.pdf?d=wc9d21d5996764825a4c783efcd66f9da&csf=1&web=1&e=gOnBIG" target="_blank" rel="noopener" style="color:var(--reports); font-weight:800; font-size:20px; text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:4px;">Main OR bag label →</a></p>
+        <p><a href="https://healthuci.sharepoint.com/:w:/r/sites/GRP-GRP-UCIHealthLead/Shared%20Documents/General/Lead%20forms/Orange/NICU%20RESPONSIBILITIES%20CHECKLIST-template.docx?d=w48956f91ef43423eb28689b96896ed1f&csf=1&web=1&e=hrJg3J" target="_blank" rel="noopener" style="color:var(--reports); font-weight:800; font-size:20px; text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:4px;">NICU responsibilities checklist template →</a></p>
+        <p><a href="https://healthuci.sharepoint.com/:b:/r/sites/GRP-GRP-UCIHealthLead/Shared%20Documents/General/Lead%20forms/Orange/SALSA%20Checklist.pdf?d=weabf9235b47e4dafa3b5a6fbd697475d&csf=1&web=1&e=cVHT5c" target="_blank" rel="noopener" style="color:var(--reports); font-weight:800; font-size:20px; text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:4px;">SALSA checklist →</a></p>
+        <p><a href="https://healthuci.sharepoint.com/:b:/r/sites/GRP-GRP-UCIHealthLead/Shared%20Documents/General/Lead%20forms/Orange/SALSA%20Kit%20Label.pdf?d=w573aa094ab784a018ebb3970462fa415&csf=1&web=1&e=ftzXJX" target="_blank" rel="noopener" style="color:var(--reports); font-weight:800; font-size:20px; text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:4px;">SALSA kit label →</a></p>
+        <p><a href="https://healthuci.sharepoint.com/:b:/r/sites/GRP-GRP-UCIHealthLead/Shared%20Documents/General/Lead%20forms/Orange/Small%20baby%20Kit.Surfact%20Kit%20labels.pdf?d=w60656b7e0e614b56996f4c11952c989e&csf=1&web=1&e=0hQ84R" target="_blank" rel="noopener" style="color:var(--reports); font-weight:800; font-size:20px; text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:4px;">Small baby and Surfactant kit Labels →</a></p>
+      `,
       reportsHtml: `
         <p><a href="https://healthuci-my.sharepoint.com/:x:/r/personal/vidalj4_hs_uci_edu/Documents/FY%2027%20RT%20Recaptured%20Charges.xlsx?d=wc97b31f7659c47c0992c73b01bc4e936&csf=1&web=1&e=9PACAv" target="_blank" rel="noopener" style="color:var(--reports); font-weight:800; font-size:20px; text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:4px;">FY 27 Recaptured Charges →</a></p>
         <p><a href="https://healthuci-my.sharepoint.com/:x:/r/personal/vidalj4_hs_uci_edu/Documents/Send%20Home%20Early%20-%20Dashboard.xlsx?d=we7d4ec0039b14eeead5a3897fd22933a&csf=1&web=1&e=2gKvNY" target="_blank" rel="noopener" style="color:var(--reports); font-weight:800; font-size:20px; text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:4px;">Send home early Report/Dashboard →</a></p>
@@ -1476,6 +1489,8 @@
     })();
     document.getElementById('reportsContent').innerHTML = SITES[key].reportsHtml
       || '<p class="note">[No reports added yet for this site.]</p>';
+    document.getElementById('formsContent').innerHTML = SITES[key].formsHtml
+      || '<p class="note">[No forms added yet for this site.]</p>';
     document.getElementById('departmentGoalsContent').innerHTML = SITES[key].departmentGoalsText
       || '<p class="note">[No department goals added yet for this site.]</p>';
   }
